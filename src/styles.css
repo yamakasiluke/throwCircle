@@ -1,0 +1,276 @@
+:root {
+  font-family:
+    "Trebuchet MS",
+    "Avenir Next",
+    sans-serif;
+  color: #3d2a2f;
+  background:
+    radial-gradient(circle at top, rgba(255, 246, 238, 0.96), rgba(255, 246, 238, 0.66)),
+    linear-gradient(180deg, #fff4eb 0%, #ffe6d6 48%, #ffe9bf 100%);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  overflow: hidden;
+  touch-action: none;
+}
+
+.boot-error {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(180deg, #fff4eb 0%, #ffe6d6 48%, #ffe9bf 100%);
+  color: #4d373d;
+  text-align: center;
+}
+
+.boot-error-card {
+  max-width: 22rem;
+  padding: 1rem 1.1rem;
+  border-radius: 20px;
+  background: rgba(255, 251, 246, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 20px 60px rgba(166, 107, 76, 0.18);
+}
+
+.boot-error-card h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+.boot-error-card p {
+  margin: 0.45rem 0 0;
+  line-height: 1.45;
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.85), transparent 32%),
+    radial-gradient(circle at 80% 10%, rgba(250, 202, 135, 0.32), transparent 28%),
+    linear-gradient(180deg, rgba(255, 245, 236, 0.95), rgba(255, 231, 207, 0.72));
+}
+
+.game-canvas {
+  position: absolute !important;
+  inset: 0;
+}
+
+.webgl-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 2rem;
+  text-align: center;
+  color: #6a5359;
+}
+
+.webgl-fallback h2 {
+  margin: 0;
+  font-size: clamp(1.35rem, 4vw, 2rem);
+  color: #4d373d;
+}
+
+.webgl-fallback p {
+  margin: 0;
+  max-width: 22rem;
+  padding: 0.9rem 1rem;
+  border-radius: 20px;
+  backdrop-filter: blur(18px);
+  background: rgba(255, 251, 246, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  box-shadow: 0 20px 60px rgba(166, 107, 76, 0.18);
+}
+
+.hud {
+  position: absolute;
+  inset: max(1rem, env(safe-area-inset-top)) 1rem auto 1rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+.brand,
+.scoreboard,
+.message-card,
+.result-modal,
+.aim-hint {
+  backdrop-filter: blur(18px);
+  background: rgba(255, 251, 246, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  box-shadow: 0 20px 60px rgba(166, 107, 76, 0.18);
+}
+
+.brand {
+  border-radius: 24px;
+  padding: 0.9rem 1rem;
+  max-width: 48vw;
+}
+
+.brand h1 {
+  margin: 0.18rem 0 0;
+  font-size: clamp(1.05rem, 3vw, 1.5rem);
+  line-height: 1.05;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #db6f85;
+}
+
+.scoreboard {
+  display: flex;
+  gap: 0.65rem;
+  padding: 0.7rem;
+  border-radius: 24px;
+}
+
+.scoreboard article {
+  min-width: 4.5rem;
+  text-align: center;
+}
+
+.scoreboard span {
+  display: block;
+  font-size: 0.78rem;
+  color: #85646a;
+}
+
+.scoreboard strong {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 1.1rem;
+}
+
+.message-card {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  padding: 0.95rem 1rem;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  max-width: min(34rem, calc(100vw - 2rem));
+}
+
+.result-modal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(24rem, calc(100vw - 2rem));
+  padding: 1.4rem;
+  border-radius: 28px;
+  text-align: center;
+}
+
+.result-modal h2 {
+  margin: 0.4rem 0 0.7rem;
+  font-size: 1.6rem;
+}
+
+.result-modal p {
+  margin: 0;
+  color: #6f555b;
+  line-height: 1.5;
+}
+
+.result-modal button {
+  pointer-events: auto;
+  margin-top: 1rem;
+  width: 100%;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.95rem 1rem;
+  background: linear-gradient(135deg, #ff8ba7, #f6b66b);
+  color: white;
+  font-weight: 700;
+  box-shadow: 0 12px 30px rgba(245, 143, 159, 0.38);
+}
+
+.aim-hint {
+  padding: 0.5rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.celebration-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at center, rgba(255, 221, 160, 0.28), transparent 42%),
+    radial-gradient(circle at center, rgba(255, 143, 167, 0.18), transparent 60%);
+  pointer-events: none;
+}
+
+.build-badge {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  color: #7b6066;
+  background: rgba(255, 251, 246, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 12px 30px rgba(166, 107, 76, 0.12);
+}
+
+@media (max-width: 720px) {
+  .hud {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .brand {
+    max-width: none;
+  }
+
+  .scoreboard {
+    justify-content: space-between;
+  }
+
+  .scoreboard article {
+    min-width: 0;
+    flex: 1;
+  }
+}
